@@ -688,6 +688,8 @@ export class WebSetter implements Setter {
             _uboVec.w = (light).luminance;
         }
         this.setVec4('cc_lightColor', _uboVec);
+        _uboVec.set(light.artisticSoftEdge, 0, 0, 0);
+        this.setVec4('cc_lightBoundingSizeVS', _uboVec);
     }
     public setBuiltinSpotLightConstants (light: SpotLight, camera: Camera): void {
         const director = cclegacy.director;
@@ -721,7 +723,7 @@ export class WebSetter implements Setter {
             _uboVec.w = (light).luminance;
         }
         this.setVec4('cc_lightColor', _uboVec);
-        _uboVec.set(0, 0, 0, light.angleAttenuationStrength);
+        _uboVec.set(light.artisticSoftEdge, 0, 0, light.angleAttenuationStrength);
         this.setVec4('cc_lightBoundingSizeVS', _uboVec);
     }
     public setBuiltinPointLightConstants (light: PointLight, camera: Camera): void {
@@ -747,6 +749,8 @@ export class WebSetter implements Setter {
         }
         _uboVec.set(light.color.x, light.color.y, light.color.z, 0);
         this.setVec4('cc_lightColor', _uboVec);
+        _uboVec.set(light.artisticSoftEdge, 0, 0, 0);
+        this.setVec4('cc_lightBoundingSizeVS', _uboVec);
     }
     public setBuiltinRangedDirectionalLightConstants (light: RangedDirectionalLight, camera: Camera): void {
         const director = cclegacy.director;
